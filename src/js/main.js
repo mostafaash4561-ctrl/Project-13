@@ -24,7 +24,6 @@ let currentNutriGrade = "";
 let currentLogMeal = null;
 let currentLogServings = 1;
 
-
 async function getData(url) {
   const response = await fetch(url);
 
@@ -1824,32 +1823,18 @@ function logRecipeMeal(meal, servings = 1) {
   const factor = Number(servings) || 1;
 
   const calories = Number(
-    nutrition.calories ||
-      nutrition.energy ||
-      meal.calories ||
-      0,
+    nutrition.calories || nutrition.energy || meal.calories || 0,
   );
 
   const protein = Number(
-    nutrition.protein ||
-      nutrition.proteins ||
-      meal.protein ||
-      0,
+    nutrition.protein || nutrition.proteins || meal.protein || 0,
   );
 
   const carbs = Number(
-    nutrition.carbs ||
-      nutrition.carbohydrates ||
-      meal.carbs ||
-      0,
+    nutrition.carbs || nutrition.carbohydrates || meal.carbs || 0,
   );
 
-  const fat = Number(
-    nutrition.fat ||
-      nutrition.fats ||
-      meal.fat ||
-      0,
-  );
+  const fat = Number(nutrition.fat || nutrition.fats || meal.fat || 0);
 
   const totalCalories = Math.round(calories * factor);
 
@@ -1860,12 +1845,8 @@ function logRecipeMeal(meal, servings = 1) {
     protein: Math.round(protein * factor),
     carbs: Math.round(carbs * factor),
     fat: Math.round(fat * factor),
-    sugar: Number(
-      nutrition.sugar ||
-        nutrition.sugars ||
-        meal.sugar ||
-        0,
-    ) * factor,
+    sugar:
+      Number(nutrition.sugar || nutrition.sugars || meal.sugar || 0) * factor,
     image: meal.thumbnail || meal.image || "",
     mealId: meal.id,
     servings: factor,
@@ -1883,29 +1864,15 @@ function getMealLogNutrition(meal) {
 
   return {
     calories: Number(
-      nutrition.calories ||
-        nutrition.energy ||
-        meal?.calories ||
-        0,
+      nutrition.calories || nutrition.energy || meal?.calories || 0,
     ),
     protein: Number(
-      nutrition.protein ||
-        nutrition.proteins ||
-        meal?.protein ||
-        0,
+      nutrition.protein || nutrition.proteins || meal?.protein || 0,
     ),
     carbs: Number(
-      nutrition.carbs ||
-        nutrition.carbohydrates ||
-        meal?.carbs ||
-        0,
+      nutrition.carbs || nutrition.carbohydrates || meal?.carbs || 0,
     ),
-    fat: Number(
-      nutrition.fat ||
-        nutrition.fats ||
-        meal?.fat ||
-        0,
-    ),
+    fat: Number(nutrition.fat || nutrition.fats || meal?.fat || 0),
   };
 }
 
@@ -2079,10 +2046,7 @@ function openLogMealModal(meal) {
   });
 
   confirmButton?.addEventListener("click", () => {
-    const totalCalories = logRecipeMeal(
-      currentLogMeal,
-      currentLogServings,
-    );
+    const totalCalories = logRecipeMeal(currentLogMeal, currentLogServings);
 
     const mealName = currentLogMeal.name || "Meal";
     const servings = currentLogServings;
@@ -2121,11 +2085,7 @@ function showMealLoggedModal(mealName, servings, totalCalories) {
   document.body.appendChild(modal);
 
   setTimeout(() => {
-    modal.classList.add(
-      "opacity-0",
-      "transition-opacity",
-      "duration-500",
-    );
+    modal.classList.add("opacity-0", "transition-opacity", "duration-500");
 
     setTimeout(() => modal.remove(), 500);
   }, 2000);
